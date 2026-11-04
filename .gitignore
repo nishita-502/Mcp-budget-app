@@ -1,0 +1,62 @@
+instance/
+__pycache__/
+*.py[cod]
+
+
+# ==========================
+# Python Cache
+# ==========================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ==========================
+# Virtual Environment
+# ==========================
+.venv/
+venv/
+env/
+
+# ==========================
+# Flask
+# ==========================
+instance/
+.flaskenv
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# IDE / Editor
+# ==========================
+.vscode/
+.idea/
+
+# ==========================
+# Logs
+# ==========================
+*.log
+logs/
+
+# ==========================
+# OS Generated Files
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Testing / Build
+# ==========================
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Budget Tracker{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <nav class="bg-slate-900 text-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <a href="{{ url_for('dashboard') }}" class="text-xl font-bold">Budget Tracker</a>
+        <a href="{{ url_for('create_transaction') }}" class="rounded-lg bg-emerald-500 px-4 py-2 font-semibold hover:bg-emerald-400">Add transaction</a>
+      </div>
+    </nav>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="mb-4 rounded-lg px-4 py-3 {{ 'bg-red-100 text-red-800' if category == 'error' else 'bg-emerald-100 text-emerald-800' }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

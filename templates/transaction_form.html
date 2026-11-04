@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% set editing = transaction is not none %}
+{% block title %}{{ 'Edit' if editing else 'Add' }} transaction | Budget Tracker{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-xl">
+  <h1 class="mb-2 text-3xl font-bold">{{ 'Edit transaction' if editing else 'Add transaction' }}</h1>
+  <p class="mb-6 text-slate-500">{% if editing %}Update the editable details below.{% else %}Date and time are added automatically when you save.{% endif %}</p>
+  <form method="post" class="space-y-5 rounded-xl bg-white p-6 shadow-sm">
+    <div>
+      <label for="description" class="mb-1 block font-medium">Description</label>
+      <input id="description" name="description" required maxlength="200" value="{{ form_data.get('description', transaction.description if editing else '') }}" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+    </div>
+    <div>
+      <label for="price" class="mb-1 block font-medium">Price (₹)</label>
+      <input id="price" name="price" required min="0" step="0.01" type="number" value="{{ form_data.get('price', transaction.price if editing else '') }}" class="w-full rounded-lg border border-slate-300 px-3 py-2">
+    </div>
+    <div>
+      <label for="mode_of_payment" class="mb-1 block font-medium">Mode of payment</label>
+      <select id="mode_of_payment" name="mode_of_payment" required class="w-full rounded-lg border border-slate-300 px-3 py-2">
+        <option value="">Select a mode</option>
+        {% for mode in payment_modes %}
+          <option value="{{ mode }}" {% if form_data.get('mode_of_payment', transaction.mode_of_payment if editing else '') == mode %}selected{% endif %}>{{ mode|capitalize }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button class="rounded-lg bg-emerald-500 px-5 py-2 font-semibold text-white hover:bg-emerald-400">{{ 'Save changes' if editing else 'Add transaction' }}</button>
+      <a href="{{ url_for('dashboard') }}" class="rounded-lg border border-slate-300 px-5 py-2">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
